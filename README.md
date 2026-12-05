@@ -1,6 +1,6 @@
 <div align="center">
 
-# NIRVOR | নির্ভর
+<img src="./public/nirvor-logo.webp" alt="Nirvor Logo" width="450"/>
 
 ### Turning Everyday Financial Behavior into Financial Trust
 
