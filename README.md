@@ -23,7 +23,7 @@ BRAC University Computer Club
 <br/>
 
 [![Live Prototype](https://img.shields.io/badge/Live_Prototype-2563EB?style=for-the-badge&logo=vercel&logoColor=white)](https://nirvorprototype.vercel.app/)
-[![Pitch Deck](https://img.shields.io/badge/Pitch_Deck-EA4335?style=for-the-badge&logo=googleslides&logoColor=white)]([https://drive.google.com/file/d/1ruhGYiMqpOQcpjG9oahGYDSDhtGURlow/view?usp=sharing](https://drive.google.com/file/d/1menXED9sJ-2YzYWKYpnajbWx3eW_vis9/view?usp=sharing))
+[![Pitch Deck](https://img.shields.io/badge/Pitch_Deck-EA4335?style=for-the-badge&logo=googleslides&logoColor=white)]([https://drive.google.com/file/d/1menXED9sJ-2YzYWKYpnajbWx3eW_vis9/view?usp=sharing])
 
 <sub>
 
@@ -530,7 +530,7 @@ Nirvor-prototype/
 | Resource | Link |
 |---|---|
 | Live Prototype | [Explore Nirvor](https://nirvorprototype.vercel.app/) |
-| Pitch Deck | [View Presentation]([https://drive.google.com/file/d/1ruhGYiMqpOQcpjG9oahGYDSDhtGURlow/view?usp=sharing](https://drive.google.com/file/d/1menXED9sJ-2YzYWKYpnajbWx3eW_vis9/view?usp=sharing)) |
+| Pitch Deck | [View Presentation]([https://drive.google.com/file/d/1menXED9sJ-2YzYWKYpnajbWx3eW_vis9/view?usp=sharing]) |
 | Source Code | [GitHub Repository](https://github.com/KrishnenduBarua/Nirvor-prototype) |
 
 ---
