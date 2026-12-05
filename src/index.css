@@ -1,0 +1,1309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Inter", system-ui, -apple-system, "Noto Sans Bengali",
+    "Hind Siliguri", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #0f172a;
+  background: #e9e8f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  /* The layout is designed to fit 320px; this guarantees no page-level
+     sideways scroll if a single long word or number slips through. */
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* A single visible focus treatment for every interactive element, so keyboard
+   users always know where they are. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid #312c50;
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* Bangla text needs a little more line height to stay legible. */
+:lang(bn) {
+  line-height: 1.7;
+}
+
+/* Long tokens — file names, NID numbers, IDs — must wrap rather than push the
+   layout wider than the viewport. */
+p,
+li,
+dd,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Nirvor surface system: indigo and violet carry the brand while keeping
+   long dashboard sessions comfortable and easy to scan. */
+:root {
+  --nirvor-ink: #141032;
+  --nirvor-muted: #4f4a6e;
+  --nirvor-page: #dad7eb;
+  --nirvor-surface: #fffcfa;
+  --nirvor-surface-tint: #e8e6f3;
+  --nirvor-border: #bbb7d8;
+  --nirvor-teal: #211569;
+  --nirvor-teal-soft: #dddaf1;
+  --nirvor-lilac: #eeedf7;
+  --nirvor-amber: #e4774f;
+
+  /* Accent palette shared with the public landing page, so the signed-in
+     product reads as the same brand rather than a separate muted app. */
+  --nirvor-navy: #0f0939;
+  --nirvor-navy-deep: #0c072b;
+  --nirvor-forest: #150c4f;
+  --nirvor-teal-bright: #331eb6;
+  --nirvor-mint: #dddaf3;
+  --nirvor-gold: #e5815d;
+  --nirvor-violet: #a381ed;
+}
+
+body {
+  background: var(--nirvor-page);
+}
+
+.nirvor-app-shell {
+  background:
+    radial-gradient(circle at 96% 3%, rgba(51, 30, 182, 0.16), transparent 26rem),
+    radial-gradient(circle at 4% 38%, rgba(21, 12, 79, 0.09), transparent 24rem),
+    linear-gradient(145deg, #e1dff0 0%, var(--nirvor-page) 52%, #d2cfe6 100%);
+}
+
+.nirvor-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-top: 3px solid var(--nirvor-teal-bright) !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(51, 30, 182, 0.32), transparent 22rem),
+    linear-gradient(110deg, var(--nirvor-navy-deep), #140b49 60%, var(--nirvor-forest)) !important;
+  box-shadow: 0 16px 36px rgba(12, 7, 43, 0.24) !important;
+  color: #ebeaf6;
+}
+
+/* Header contents inverted for the navy ground. The extra .nirvor-app-shell is
+   load-bearing: the slate and brand remaps further down this file are equally
+   specific and !important, and they come later. */
+.nirvor-app-shell .nirvor-header {
+  border-right-color: rgba(51, 30, 182, 0.28) !important;
+  border-bottom-color: rgba(51, 30, 182, 0.28) !important;
+  border-left-color: rgba(51, 30, 182, 0.28) !important;
+}
+
+.nirvor-app-shell .nirvor-header .text-brand-700 {
+  color: #9a8fe4 !important;
+}
+
+.nirvor-app-shell .nirvor-header .text-slate-900 {
+  color: #f5f4fb !important;
+}
+
+.nirvor-app-shell .nirvor-header .text-slate-600 {
+  color: #bbb7d6 !important;
+}
+
+.nirvor-app-shell .nirvor-header [role="group"] {
+  border-color: rgba(221, 218, 243, 0.22) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+.nirvor-app-shell .nirvor-header [role="group"] button:hover {
+  background: rgba(51, 30, 182, 0.22) !important;
+  color: #ffffff !important;
+}
+
+.nirvor-app-shell .nirvor-header [role="group"] button[aria-pressed="true"] {
+  background: var(--nirvor-teal-bright) !important;
+  color: #0c072b !important;
+}
+
+.nirvor-app-shell .nirvor-header [role="group"] button[aria-pressed="true"]:hover {
+  background: var(--nirvor-teal-bright) !important;
+  color: #0c072b !important;
+}
+
+/* The signed-in role pill. */
+.nirvor-app-shell .nirvor-header .bg-brand-50 {
+  border-color: var(--nirvor-teal-bright) !important;
+  background: #090522 !important;
+  color: #8071e4 !important;
+}
+
+.nirvor-header::before {
+  position: absolute;
+  z-index: -1;
+  top: -5.5rem;
+  right: 18%;
+  width: 15rem;
+  height: 15rem;
+  border-radius: 999px;
+  background: rgba(51, 30, 182, 0.22);
+  content: "";
+  filter: blur(2px);
+}
+
+.nirvor-header::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--nirvor-forest) 0%,
+    var(--nirvor-teal-bright) 55%,
+    var(--nirvor-violet) 100%
+  );
+  content: "";
+}
+
+/* The header carries a dashboard's navigation on signed-in screens, so it has
+   to wrap rather than overflow once the nav and logout join the row. */
+.nirvor-header {
+  flex-wrap: wrap;
+}
+
+/* Empty on the landing, auth and borrower screens; no stray gap there. */
+#nirvor-header-nav:empty,
+#nirvor-header-actions:empty {
+  display: none;
+}
+
+/* The brand block is a link back to the public site. */
+.nirvor-header-brand {
+  border-radius: 0.9rem;
+  text-decoration: none;
+  transition: opacity 160ms ease;
+}
+
+.nirvor-header-brand:hover {
+  opacity: 0.85;
+}
+
+.nirvor-home-link {
+  display: inline-flex;
+  min-height: 2.4rem;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid rgba(221, 218, 243, 0.24);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 0.45rem 0.8rem;
+  color: #dbd8ee;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nirvor-home-link:hover {
+  border-color: var(--nirvor-teal-bright);
+  background: rgba(51, 30, 182, 0.2);
+  color: #ffffff;
+}
+
+.nirvor-brand-mark {
+  border: 3px solid rgba(255, 252, 250, 0.94);
+  box-shadow: 0 5px 12px rgba(31, 20, 101, 0.18);
+}
+
+.nirvor-auth-card > div:first-child .text-brand-700 {
+  color: var(--nirvor-teal) !important;
+}
+
+.nirvor-chat-window {
+  transition: width 220ms ease, transform 220ms ease;
+}
+
+.nirvor-chat-launcher-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nirvor-chat-callout {
+  display: flex;
+  width: min(18rem, calc(100vw - 2rem));
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  margin-bottom: 0.55rem;
+  pointer-events: none;
+}
+
+.nirvor-chat-callout-text {
+  min-width: 0;
+  width: 100%;
+  padding: 0.58rem 0.82rem;
+  border: 1px solid var(--nirvor-teal-bright);
+  border-radius: 999px;
+  background: var(--nirvor-navy-deep);
+  color: #ebeaf6;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(12, 7, 43, 0.22);
+  text-align: center;
+  white-space: normal;
+}
+
+.nirvor-chat-callout-arrow {
+  color: var(--nirvor-gold);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  transform: translateY(0.15rem);
+}
+
+.nirvor-chat-window-expanded {
+  left: 0.5rem !important;
+  right: 0.5rem !important;
+  width: auto !important;
+}
+
+.nirvor-chat-window-expanded [role="log"] {
+  max-height: min(48vh, 34rem) !important;
+  min-height: 16rem;
+}
+
+.nirvor-chat-size-icon {
+  display: inline-block;
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: 0 0 auto;
+}
+
+@media (min-width: 640px) {
+  .nirvor-chat-window-expanded {
+    top: 50%;
+    right: auto !important;
+    bottom: auto !important;
+    left: 50% !important;
+    width: min(48rem, calc(100vw - 3rem)) !important;
+    transform: translate(-50%, -50%);
+  }
+
+  .nirvor-chat-window-expanded .nirvor-chat-window-surface {
+    max-height: calc(100vh - 3rem) !important;
+  }
+}
+
+@media (max-width: 460px) {
+  .nirvor-chat-callout {
+    margin-bottom: 0.4rem;
+  }
+
+  .nirvor-chat-callout-text {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.7rem;
+  }
+
+  .nirvor-chat-callout-arrow {
+    font-size: 1.5rem;
+  }
+}
+
+.nirvor-card {
+  border-color: var(--nirvor-border) !important;
+  background: linear-gradient(150deg, #fdfdff, #eceaf6) !important;
+  box-shadow: 0 14px 30px rgba(22, 16, 60, 0.12) !important;
+}
+
+.nirvor-auth-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(51, 30, 182, 0.12), transparent 17rem),
+    linear-gradient(180deg, rgba(255, 252, 250, 0.98), rgba(232, 230, 245, 0.96)) !important;
+}
+
+/* A gradient edge rather than a flat rule, so the first signed-in surface
+   carries the same accent sweep as the landing navigation. */
+.nirvor-auth-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--nirvor-forest) 0%,
+    var(--nirvor-teal-bright) 55%,
+    var(--nirvor-violet) 100%
+  );
+  content: "";
+}
+
+.nirvor-auth-card [role="tablist"] {
+  background: var(--nirvor-lilac) !important;
+}
+
+.nirvor-auth-card [role="tablist"] button:not([aria-selected="true"]):hover {
+  background: rgba(255, 255, 255, 0.72) !important;
+}
+
+.nirvor-app-shell .bg-slate-50 {
+  background-color: #dfdcef !important;
+}
+
+.nirvor-app-shell .bg-slate-100 {
+  background-color: #d2cfe6 !important;
+}
+
+.nirvor-app-shell .bg-slate-200 {
+  background-color: #c4c0dd !important;
+}
+
+.nirvor-app-shell .border-slate-200 {
+  border-color: var(--nirvor-border) !important;
+}
+
+.nirvor-app-shell .border-slate-300 {
+  border-color: #aba6ce !important;
+}
+
+.nirvor-app-shell .text-slate-900 {
+  color: var(--nirvor-ink) !important;
+}
+
+.nirvor-app-shell .text-slate-800 {
+  color: #2f2a52 !important;
+}
+
+.nirvor-app-shell .text-slate-700 {
+  color: #464167 !important;
+}
+
+.nirvor-app-shell .text-slate-600 {
+  color: #5a557b !important;
+}
+
+.nirvor-app-shell .text-slate-500 {
+  color: #6e698d !important;
+}
+
+.nirvor-app-shell input,
+.nirvor-app-shell textarea,
+.nirvor-app-shell select {
+  border-color: #c4c1d9;
+  background-color: rgba(255, 252, 250, 0.96);
+}
+
+.nirvor-app-shell input:focus,
+.nirvor-app-shell textarea:focus,
+.nirvor-app-shell select:focus {
+  border-color: #5141ba;
+  box-shadow: 0 0 0 3px rgba(81, 65, 186, 0.16);
+}
+
+.nirvor-app-shell .shadow-soft {
+  box-shadow: 0 14px 30px rgba(22, 16, 60, 0.12);
+}
+
+@media (max-width: 639px) {
+  .nirvor-header::before {
+    right: -5rem;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Dashboard comfort system
+   ------------------------------------------------------------------------- */
+
+.dashboard-page {
+  --dashboard-ink: #1b163b;
+  --dashboard-muted: #5a557b;
+  --dashboard-line: #bbb7d8;
+  --dashboard-soft: #dad7ee;
+  --dashboard-accent: #1a1059;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(51, 30, 182, 0.18), transparent 24rem),
+    linear-gradient(135deg, rgba(201, 197, 230, 0.66), rgba(234, 232, 245, 0.42));
+  padding: 0.2rem;
+}
+
+.dashboard-page .nirvor-card {
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, #fcfbfe, #e1dff0) !important;
+}
+
+.dashboard-page .dashboard-stat {
+  background: linear-gradient(145deg, #fdfdff, #dbd9ed) !important;
+}
+
+/* The one deeply coloured surface per page. It reuses the landing artwork's indigo
+   and violet gradient so a borrower arriving from the public site lands somewhere
+   that clearly belongs to the same product, while every card below it stays
+   light and quiet. */
+.dashboard-hero {
+  position: relative;
+  overflow: hidden;
+  border: 0 !important;
+  border-top: 3px solid var(--nirvor-teal-bright) !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(51, 30, 182, 0.42), transparent 26rem),
+    linear-gradient(
+      125deg,
+      var(--nirvor-navy-deep) 0%,
+      #140b49 56%,
+      var(--nirvor-forest) 100%
+    ) !important;
+  box-shadow: 0 16px 38px rgba(15, 9, 57, 0.22) !important;
+}
+
+.dashboard-hero::after {
+  position: absolute;
+  right: -4rem;
+  bottom: -7rem;
+  width: 17rem;
+  height: 17rem;
+  border-radius: 50%;
+  background: rgba(51, 30, 182, 0.12);
+  content: "";
+}
+
+.dashboard-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Text tones inside the hero, overriding the light-surface defaults the rest
+   of the shell applies. */
+/* A lighter tint than the landing teal: the accent has to clear 4.5:1 against
+   the pale end of the hero gradient, not only the navy end. */
+.nirvor-app-shell .dashboard-hero .text-brand-700 {
+  color: #7060d6 !important;
+}
+
+.nirvor-app-shell .dashboard-hero .text-slate-900 {
+  color: #f4f3fb !important;
+}
+
+.nirvor-app-shell .dashboard-hero .text-slate-600 {
+  color: #b8b3d6 !important;
+}
+
+/* The logout action sits on navy, so the light-surface button styling would
+   drop a heavy white block into the hero. */
+.dashboard-hero button {
+  border-color: rgba(221, 218, 243, 0.34) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #e9e7f5 !important;
+}
+
+.dashboard-hero button:hover {
+  border-color: var(--nirvor-teal-bright) !important;
+  background: rgba(51, 30, 182, 0.2) !important;
+  color: #ffffff !important;
+}
+
+.dashboard-summary {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.borrower-summary,
+.lender-summary {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+}
+
+.dashboard-stat {
+  display: flex;
+  min-height: 6.6rem;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem !important;
+  background: rgba(255, 252, 250, 0.82) !important;
+}
+
+.dashboard-stat-icon {
+  display: grid;
+  width: 2.45rem;
+  height: 2.45rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: var(--dashboard-soft);
+  color: var(--dashboard-accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.dashboard-stat-label {
+  margin: 0;
+  color: var(--dashboard-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.dashboard-stat-value {
+  margin: 0.22rem 0 0;
+  color: var(--dashboard-ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.borrower-summary .dashboard-stat:nth-child(1) .dashboard-stat-icon {
+  background: var(--nirvor-mint);
+  color: #1e1077;
+}
+
+.borrower-summary .dashboard-stat:nth-child(2) .dashboard-stat-icon {
+  background: #ece5fb;
+  color: #6e4fb0;
+}
+
+.borrower-summary .dashboard-stat:nth-child(3) .dashboard-stat-icon {
+  background: #fbdfd5;
+  color: #8a3516;
+}
+
+.lender-summary .dashboard-stat:nth-child(1) .dashboard-stat-icon {
+  background: #fce3da;
+  color: #9a3d1b;
+}
+
+.lender-summary .dashboard-stat:nth-child(2) .dashboard-stat-icon {
+  background: #dddaf1;
+  color: #211569;
+}
+
+.lender-summary .dashboard-stat:nth-child(3) .dashboard-stat-icon {
+  background: #ece5fb;
+  color: #775bb2;
+}
+
+.lender-summary .dashboard-stat:nth-child(4) .dashboard-stat-icon {
+  background: #e2e0f2;
+  color: #322680;
+}
+
+.dashboard-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0.15rem 0;
+}
+
+.dashboard-section-heading h2 {
+  margin: 0.25rem 0 0;
+  color: var(--dashboard-ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  line-height: 1.2;
+}
+
+.dashboard-section-heading p:last-child {
+  max-width: 46rem;
+  margin: 0.4rem 0 0;
+  color: var(--dashboard-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.dashboard-section-kicker {
+  margin: 0 !important;
+  color: var(--nirvor-forest) !important;
+  font-size: 0.68rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.borrower-primary-grid > *,
+.borrower-details-grid > * {
+  min-width: 0;
+}
+
+.borrower-primary-grid > * > .nirvor-card {
+  height: 100%;
+}
+
+.borrower-upload-card {
+  border-top: 3px solid var(--nirvor-gold) !important;
+}
+
+.borrower-consent-card {
+  background: linear-gradient(135deg, rgba(245, 244, 251, 0.94), rgba(255, 252, 250, 0.94)) !important;
+}
+
+.borrower-consent-card .bg-brand-50 {
+  background: #e7e5f5 !important;
+}
+
+.borrower-consent-card .bg-slate-50 {
+  background: #f4f4f8 !important;
+}
+
+.borrower-lenders-card {
+  border-top: 3px solid var(--nirvor-teal-bright) !important;
+}
+
+.borrower-lenders-card ul {
+  align-items: stretch;
+}
+
+.borrower-lenders-card li {
+  height: 100%;
+  background: linear-gradient(150deg, #f7f6fd, #dcdaee);
+}
+
+.lender-workspace-grid > .grid {
+  align-items: start;
+}
+
+.lender-workspace-shell {
+  display: block;
+}
+
+.lender-workspace-content {
+  min-width: 0;
+}
+
+.lender-navbar-nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem;
+  border: 1px solid rgba(221, 218, 243, 0.18);
+  border-radius: 0.95rem;
+  background: rgba(8, 5, 30, 0.4);
+}
+
+.lender-navbar-link {
+  display: inline-flex;
+  min-height: 2.4rem;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.42rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  background: transparent;
+  padding: 0.5rem 0.7rem;
+  color: #bbb6db;
+  font-size: 0.77rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lender-navbar-link:hover,
+.lender-navbar-link.is-active {
+  border-color: rgba(112, 96, 214, 0.34);
+  background: rgba(51, 30, 182, 0.2);
+  color: #ffffff;
+}
+
+.lender-navbar-icon {
+  color: #9a8fe4;
+  font-size: 0.9rem;
+}
+
+.lender-navbar-count {
+  min-width: 1.2rem;
+  border-radius: 999px;
+  background: #f28d68;
+  padding: 0.08rem 0.32rem;
+  color: #1b163b;
+  font-size: 0.65rem;
+  text-align: center;
+}
+
+.lender-navbar-logout {
+  display: inline-flex;
+  min-height: 2.4rem;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(221, 218, 243, 0.24);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 0.5rem 0.75rem;
+  color: #ebe9f7;
+  font-size: 0.77rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lender-navbar-logout:hover {
+  border-color: #7060d6;
+  background: rgba(51, 30, 182, 0.2);
+}
+
+.lender-overview-grid {
+  display: grid;
+  align-items: start;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1.65fr) minmax(19rem, 0.9fr);
+}
+
+.lender-review-page .lender-review-layout {
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lender-fraud-only-grid {
+  display: grid;
+  align-items: start;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lender-fraud-action-stack {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.lender-checklist-card {
+  border-top: 3px solid var(--nirvor-gold) !important;
+}
+
+.lender-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  border: 1px solid var(--nirvor-border);
+  border-radius: 0.75rem;
+  background: linear-gradient(150deg, #f7f6fd, #dfdcf0);
+  padding: 0.7rem 0.75rem;
+  color: var(--dashboard-ink);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.lender-checklist-item input {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  margin-top: 0.12rem;
+  accent-color: var(--nirvor-teal);
+}
+
+.lender-compact-score {
+  display: grid;
+  gap: 0.75rem;
+  border: 1px solid #c1bbe6;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #e8e6f7, #f9f8fc);
+  padding: 1rem;
+}
+
+.lender-compact-score-label {
+  margin: 0;
+  color: var(--dashboard-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.lender-compact-score-value {
+  margin: 0.1rem 0 0;
+  color: var(--dashboard-ink);
+  font-size: 2.15rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.lender-compact-score-value span {
+  margin-left: 0.15rem;
+  color: var(--dashboard-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.lender-compact-score-link {
+  justify-self: start;
+  padding: 0.1rem 0;
+}
+
+.lender-lookup-page-card,
+.lender-fraud-queue-card,
+.lender-reports-card {
+  border-top: 3px solid var(--nirvor-violet) !important;
+}
+
+.lender-referral-row {
+  display: flex;
+  min-height: 4.7rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  border: 1px solid var(--nirvor-border);
+  border-radius: 0.9rem;
+  background: rgba(242, 241, 250, 0.82);
+  padding: 0.85rem 1rem;
+  text-align: left;
+  transition: 160ms ease;
+}
+
+.lender-referral-row:hover {
+  border-color: var(--nirvor-teal-bright);
+  background: #e7e5f5;
+}
+
+.lender-report-stat {
+  border: 1px solid var(--nirvor-border);
+  border-radius: 1rem;
+  background: rgba(242, 241, 250, 0.86);
+  padding: 1rem;
+}
+
+.lender-report-stat p,
+.lender-report-stat strong {
+  margin: 0;
+}
+
+.lender-report-stat p {
+  color: var(--dashboard-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.lender-report-stat strong {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--dashboard-ink);
+  font-size: 1.7rem;
+}
+
+.lender-report-stat.is-warning { border-top: 3px solid var(--nirvor-gold); }
+.lender-report-stat.is-success { border-top: 3px solid var(--nirvor-teal-bright); }
+.lender-report-stat.is-neutral { border-top: 3px solid #9a96b5; }
+.lender-report-stat.is-brand { border-top: 3px solid var(--nirvor-violet); }
+
+.lender-inbox-card {
+  border-top: 3px solid var(--nirvor-teal-bright) !important;
+}
+
+.lender-lookup-card {
+  border-top: 3px solid var(--nirvor-violet) !important;
+  background: linear-gradient(160deg, rgba(250, 247, 255, 0.97), rgba(255, 252, 250, 0.95)) !important;
+}
+
+.lender-request-card {
+  min-height: 8.5rem;
+  background: linear-gradient(150deg, #f7f6fd, #dcdaee) !important;
+}
+
+.lender-request-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(42, 34, 93, 0.08);
+}
+
+.nirvor-collapse-toggle {
+  display: inline-flex;
+  min-height: 2.1rem;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--nirvor-border);
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.3rem 0.7rem;
+  color: var(--dashboard-accent, #1a1059);
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.nirvor-collapse-toggle:hover {
+  border-color: #847ac5;
+  background: #e6e4f4;
+}
+
+.nirvor-details-cta {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--dashboard-accent, #211569);
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.nirvor-details-cta > span {
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.lender-request-card:hover .nirvor-details-cta > span,
+.lender-referral-row:hover .nirvor-details-cta > span,
+.admin-borrower-card:hover .nirvor-details-cta > span {
+  transform: translateX(3px);
+}
+
+.lender-review-page > .nirvor-card,
+.lender-review-page .review-profile-card,
+.lender-review-page .review-score-card {
+  border-top: 3px solid var(--dashboard-accent) !important;
+}
+
+.lender-review-page .review-score-card {
+  background: linear-gradient(145deg, rgba(242, 241, 250, 0.96), rgba(255, 252, 250, 0.95)) !important;
+}
+
+@media (min-width: 1024px) {
+  .lender-workspace-grid > .grid {
+    grid-template-columns: minmax(0, 1.7fr) minmax(19rem, 0.75fr);
+  }
+
+  .lender-review-page .lender-review-layout {
+    grid-template-columns: minmax(0, 1.55fr) minmax(21rem, 1fr);
+  }
+
+  .lender-fraud-page .lender-fraud-only-grid {
+    grid-template-columns: minmax(0, 1.55fr) minmax(21rem, 1fr);
+  }
+}
+
+@media (max-width: 1023px) {
+  .lender-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .dashboard-stat {
+    min-height: 5.6rem;
+  }
+
+  .dashboard-section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Opening sequence — brand sting, three beats, title card. Sizing is fluid so
+   the same timeline reads on a 320px phone and a wide desktop.
+   ------------------------------------------------------------------------- */
+
+body.intro-open {
+  overflow: hidden;
+}
+
+.intro-overlay {
+  position: fixed;
+  z-index: 120;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  grid-template-rows: 1fr auto;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(51, 30, 182, 0.28), transparent 32rem),
+    radial-gradient(circle at 12% 88%, rgba(163, 129, 237, 0.2), transparent 30rem),
+    linear-gradient(150deg, #0c072b 0%, #0f0939 52%, #150c4f 100%);
+  color: #edebf8;
+  transition: opacity 460ms ease, transform 460ms ease;
+}
+
+.intro-overlay.is-leaving {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.intro-glow,
+.intro-grid {
+  position: absolute;
+  pointer-events: none;
+}
+
+.intro-glow {
+  top: -18%;
+  right: -12%;
+  width: min(38rem, 90vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(51, 30, 182, 0.3), transparent 68%);
+  animation: intro-breathe 9s ease-in-out infinite;
+}
+
+.intro-grid {
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(221, 218, 243, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(221, 218, 243, 0.05) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem;
+  mask-image: radial-gradient(circle at 50% 45%, #000000, transparent 72%);
+}
+
+.intro-stage {
+  position: relative;
+  display: grid;
+  width: min(46rem, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: 2rem 0;
+  place-items: center;
+}
+
+/* Every act shares one cell, so a change of phase is a cross-fade rather than
+   a reflow of the page. */
+.intro-act {
+  display: flex;
+  max-width: 34rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  grid-area: 1 / 1;
+  opacity: 0;
+  text-align: center;
+  transform: translateY(0.9rem);
+  transition: opacity 620ms ease, transform 620ms ease;
+  visibility: hidden;
+}
+
+.intro-act.is-active {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+.intro-mark {
+  position: relative;
+  display: grid;
+  width: clamp(5.5rem, 18vw, 8.5rem);
+  aspect-ratio: 1;
+  border: 3px solid rgba(51, 30, 182, 0.55);
+  border-radius: 1.9rem;
+  color: #edebf9;
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-size: clamp(2.6rem, 9vw, 4.2rem);
+  font-weight: 700;
+  place-items: center;
+  animation: intro-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-mark i {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 1.35rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--nirvor-gold);
+}
+
+.intro-studio {
+  margin: 0;
+  color: #988ed9;
+  font-size: clamp(0.68rem, 2.4vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.intro-beat-icon {
+  display: grid;
+  width: clamp(3.2rem, 11vw, 4.2rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(51, 30, 182, 0.4);
+  border-radius: 1.2rem;
+  background: rgba(51, 30, 182, 0.14);
+  color: #8d80e2;
+  font-size: clamp(1.3rem, 4.5vw, 1.7rem);
+  place-items: center;
+}
+
+.intro-act h2 {
+  margin: 0.4rem 0 0;
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-size: clamp(1.6rem, 6vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.intro-act p:not(.intro-studio):not(.intro-tagline) {
+  max-width: 26rem;
+  margin: 0;
+  color: #aca6d2;
+  font-size: clamp(0.9rem, 3.2vw, 1.05rem);
+  line-height: 1.6;
+}
+
+.intro-wordmark {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-size: clamp(3rem, 15vw, 6rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  background: linear-gradient(100deg, #f4f3fb 10%, #8d80e2 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro-tagline {
+  max-width: 22rem;
+  margin: 0;
+  color: #c4c0e2;
+  font-size: clamp(0.95rem, 3.4vw, 1.15rem);
+  line-height: 1.5;
+}
+
+.intro-start {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(100deg, var(--nirvor-teal-bright), #9871ed);
+  padding: 0.75rem 1.5rem;
+  color: #0b062a;
+  font-size: clamp(0.85rem, 3vw, 0.95rem);
+  font-weight: 800;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.intro-start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(51, 30, 182, 0.3);
+}
+
+.intro-skip {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  right: 1rem;
+  display: inline-flex;
+  min-height: 2.4rem;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(221, 218, 243, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 0.45rem 0.95rem;
+  color: #dbd8ee;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.intro-skip:hover {
+  border-color: var(--nirvor-teal-bright);
+  background: rgba(51, 30, 182, 0.2);
+  color: #ffffff;
+}
+
+.intro-progress {
+  position: relative;
+  height: 3px;
+  background: rgba(221, 218, 243, 0.12);
+}
+
+.intro-progress i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--nirvor-teal-bright), #9871ed);
+  transition: width 620ms ease;
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-glow {
+    animation: none;
+  }
+}
+
+
+/* Reveal-on-scroll for the landing page. The JS observer adds .is-revealed as
+   each element enters the viewport; --reveal-delay staggers siblings. */
+.landing-page [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 1.4rem, 0);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.landing-page [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-page [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
