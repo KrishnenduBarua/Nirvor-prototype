@@ -105,10 +105,10 @@ const CONTENT = {
       roles: [
         ["Backend Developer", "Server, database and APIs"],
         ["Machine Learning Engineer", "AI scoring model"],
-        ["Blockchain Developer", "Smart contract and chain connection"],
+        ["AI Integration Engineer", "Chatbot, NID system and documentation"],
         [
-          "AI Integration Engineer & Technical Lead",
-          "Chatbot, NID system and documentation",
+          "Frontend Developer & Technical Lead",
+          "Interactive UI Design",
         ],
       ],
     },
