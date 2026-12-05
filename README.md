@@ -530,7 +530,7 @@ Nirvor-prototype/
 | Resource | Link |
 |---|---|
 | Live Prototype | [Explore Nirvor](https://nirvorprototype.vercel.app/) |
-| Pitch Deck | [View Presentation](https://drive.google.com/file/d/1ruhGYiMqpOQcpjG9oahGYDSDhtGURlow/view?usp=sharing) |
+| Pitch Deck | [View Presentation]([https://drive.google.com/file/d/1ruhGYiMqpOQcpjG9oahGYDSDhtGURlow/view?usp=sharing](https://drive.google.com/file/d/1menXED9sJ-2YzYWKYpnajbWx3eW_vis9/view?usp=sharing)) |
 | Source Code | [GitHub Repository](https://github.com/KrishnenduBarua/Nirvor-prototype) |
 
 ---
